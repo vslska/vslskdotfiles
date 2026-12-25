@@ -50,6 +50,10 @@ require("neo-tree").setup({
 
 ----------------------------------
 ---------------- lsp -------------
+vim.lsp.config('*', {
+  root_markers = { '.git' },
+  capabilities = require('blink.cmp').get_lsp_capabilities(),
+})
 
 vim.lsp.config('*', {
   root_markers = { '.git' }
@@ -69,13 +73,6 @@ vim.lsp.config('lua_ls', {
 })
 vim.lsp.enable('lua_ls')
 
--- yaml --
-vim.lsp.config('yamlls', {
-  cmd = { 'yaml-language-server', '--stdio' },
-  filetypes =  {'yaml'},
-})
-vim.lsp.enable('yamlls')
-
 -- tofu --
 vim.lsp.config['tofu_ls'] = {
   cmd = { 'tofu-ls', 'serve' },
@@ -84,3 +81,71 @@ vim.lsp.config['tofu_ls'] = {
 }
 
 vim.lsp.enable('tofu_ls')
+
+
+-- ansible --
+
+vim.filetype.add({
+  pattern = {
+    ['.*/playbooks/.*%.ya?ml'] = 'yaml.ansible',
+    ['.*/roles/.*/tasks/.*%.ya?ml'] = 'yaml.ansible',
+    ['.*/roles/.*/handlers/.*%.ya?ml'] = 'yaml.ansible',
+    ['.*/group_vars/.*'] = 'yaml.ansible',
+    ['.*/host_vars/.*'] = 'yaml.ansible',
+    ['.*playbook.*%.ya?ml'] = 'yaml.ansible',
+  },
+})
+
+-- yaml (K8s, Docker, CI) --
+vim.lsp.config('yamlls', {
+  cmd = { 'yaml-language-server', '--stdio' },
+  filetypes = { 'yaml' },
+  settings = {
+    yaml = {
+      schemaStore = {
+        enable = true,
+        url = "https://schemastore.org",
+      },
+      schemas = {
+        kubernetes = {
+          "k8s/**/*.yaml",
+          "kubernetes/**/*.yaml",
+          "*deployment*.yaml",
+          "*service*.yaml",
+          "*ingress*.yaml",
+        },
+      },
+      validate = true,
+      completion = true,
+    },
+  },
+})
+vim.lsp.enable('yamlls')
+
+-- ansible --
+vim.lsp.config('ansiblels', {
+  cmd = { 'ansible-language-server', '--stdio' },
+  filetypes = { 'yaml.ansible' },
+  root_markers = { 'ansible.cfg', '.ansible-lint', '.git' },
+  settings = {
+    ansible = {
+      ansible = {
+        path = 'ansible',
+      },
+      executionEnvironment = {
+        enabled = false,
+      },
+      python = {
+        interpreterPath = 'python3',
+      },
+      validation = {
+        enabled = true,
+        lint = {
+          enabled = true,
+          path = 'ansible-lint',
+        },
+      },
+    },
+  },
+})
+vim.lsp.enable('ansiblels')

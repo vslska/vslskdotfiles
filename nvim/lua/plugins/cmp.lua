@@ -6,7 +6,7 @@ return {
       "rafamadriz/friendly-snippets",
     },
     opts = {
-      keymap = { preset = 'default' },
+      keymap = { preset = 'enter' },
 
       appearance = {
         nerd_font_variant = 'mono',
@@ -27,7 +27,17 @@ return {
       },
       sources = {
         default = { 'lsp', 'path', 'snippets', 'buffer' },
+        providers = {
+          snippets = {
+            opts = {
+              extended_filetypes = {
+                ['yaml.ansible'] = { 'ansible' },
+              },
+            },
+          },
+        },
       },
+
       fuzzy = { implementation = "prefer_rust_with_warning" }
     },
   },

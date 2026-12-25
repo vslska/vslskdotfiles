@@ -1,3 +1,7 @@
+# - $FZF_CTRL_T_COMMAND
+# - $FZF_ALT_C_COMMAND
+
+
 if status is-interactive
 
     ####################### Init #################################
@@ -41,6 +45,9 @@ if status is-interactive
     ##################### aliases #################################
     alias cl="clear"
 
+    #------------- virsh cluster k8s ------------------------------
+    abbr -a k8start 'for vm in jumpbox node-0 node-1 node-2 server cp-1 cp-2; sudo virsh start $vm; end'
+    abbr -a k8shutd ' for vm in jumpbox node-0 node-1 node-2 server cp-1 cp-2; sudo virsh shutdown $vm; end'
     # ------------ bat --------------------------------------------
     if type -q bat
         alias cat="bat"
